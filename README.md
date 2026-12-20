@@ -1,7 +1,5 @@
 # Tổng hợp các thuật toán Machine Learning
 
-> Nguồn tham khảo: [Tổng hợp tất cả các thuật toán Machine Learning (Bản mới 2025)](https://www.youtube.com/watch?v=59XV4o8hOBk) — Việt Nguyễn AI
->
 > Những đoạn đánh dấu 💡 là phần bổ sung thêm cho dễ hiểu.
 
 ## Mục lục
