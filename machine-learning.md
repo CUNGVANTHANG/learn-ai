@@ -34,7 +34,7 @@ Xin chào các bạn. Trong bài này chúng ta sẽ đi qua **tất cả các t
 Các thuật toán sẽ được chia thành **bốn nhóm chính**:
 
 <p align="center">
-  <img src="assets/gif/ml-4-nhom.gif" alt="Bốn nhóm thuật toán: Regression, Classification, Both (Supervised) và Unsupervised" width="760">
+  <img src="assets/machine-learning/gif/ml-4-nhom.gif" alt="Bốn nhóm thuật toán: Regression, Classification, Both (Supervised) và Unsupervised" width="760">
 </p>
 
 1. **Regression** (hồi quy): các thuật toán cho bài toán mà mô hình phải dự đoán **giá trị liên tục**, ví dụ giá nhà, mức lương.
@@ -46,23 +46,23 @@ Các thuật toán sẽ được chia thành **bốn nhóm chính**:
 
 Điểm khác nhau nằm ở **kiểu của đầu ra**. Bên trái, mô hình dự đoán giá nhà: đầu ra là **một con số bất kỳ** trên trục Y (0.66, 0.67, 0.671…), tức giá trị **liên tục**. Bên phải, mô hình phân loại email: đầu ra chỉ có thể là **một trong vài nhãn có sẵn** (spam hoặc không spam), tức giá trị **rời rạc**.
 
-![Regression: số liên tục; Classification: nhãn rời rạc](assets/image/09-regression-vs-classification.png)
+![Regression: số liên tục; Classification: nhãn rời rạc](assets/machine-learning/image/09-regression-vs-classification.png)
 
 ### Supervised và Unsupervised khác thế nào?
 
 Ba nhóm đầu đều nằm trong mảng **Supervised Learning** (học có giám sát). Ở đó ta huấn luyện mô hình bằng **dữ liệu có đánh nhãn**, tức dữ liệu mà ta đã biết sẵn đáp án (con này là mèo, con kia là chó). Nhóm thứ tư thì ngược lại: dữ liệu **không có nhãn**, mô hình phải tự tìm ra cấu trúc trong dữ liệu, ví dụ tự gom các điểm gần nhau thành nhóm.
 
-![Dữ liệu có nhãn và không nhãn](assets/image/10-supervised-vs-unsupervised.png)
+![Dữ liệu có nhãn và không nhãn](assets/machine-learning/image/10-supervised-vs-unsupervised.png)
 
 Tóm gọn bốn nhóm trong một sơ đồ:
 
-![Bản đồ 4 nhóm thuật toán](assets/image/01-ml-map-4-nhom.png)
+![Bản đồ 4 nhóm thuật toán](assets/machine-learning/image/01-ml-map-4-nhom.png)
 
 > 💡 **Liên tục và rời rạc khác nhau thế nào?** Giá trị *liên tục* là con số có thể nhận vô số giá trị (12.5 triệu, 12.51 triệu…). Giá trị *rời rạc* chỉ được chọn trong một tập hữu hạn (class 0, class 1, class 2…).
 
 Trước hết ta đi qua 6 thuật toán đầu tiên (mục 2 đến mục 7). Chúng không đứng rời rạc: mỗi thuật toán ra đời để **khắc phục hạn chế của thuật toán trước**. Hãy giữ sơ đồ này trong đầu khi đọc tiếp:
 
-![Dòng chảy ý tưởng giữa các thuật toán](assets/image/02-dong-chay-y-tuong.png)
+![Dòng chảy ý tưởng giữa các thuật toán](assets/machine-learning/image/02-dong-chay-y-tuong.png)
 
 ---
 
@@ -71,7 +71,7 @@ Trước hết ta đi qua 6 thuật toán đầu tiên (mục 2 đến mục 7).
 Đầu tiên ta đến với **Linear Regression**, tiếng Việt gọi là **hồi quy tuyến tính**. Đây là một trong những thuật toán Machine Learning **cơ bản nhất** dành cho bài toán hồi quy.
 
 <p align="center">
-  <img src="assets/image/00-linear-regression-scatter.png" alt="Các điểm dữ liệu (xanh) và đường thẳng hồi quy (đỏ)" width="560">
+  <img src="assets/machine-learning/image/00-linear-regression-scatter.png" alt="Các điểm dữ liệu (xanh) và đường thẳng hồi quy (đỏ)" width="560">
 </p>
 
 *Các chấm xanh là dữ liệu. Đường đỏ là đường thẳng mà Linear Regression tìm ra để đi gần tất cả các điểm nhất.*
@@ -88,14 +88,14 @@ $$y = ax + b$$
 
 Hai số **a** và **b** là thứ mô hình phải tìm. `a` là **độ dốc** của đường thẳng, `b` là **điểm cắt trục Y**. Có vô số đường thẳng, nhưng ta cần đúng một đường: đường nằm **sát tất cả các điểm dữ liệu nhất** (vòng đứt vàng trong hình dưới).
 
-![Tìm a, b để đường thẳng gần mọi điểm nhất](assets/image/14-line-a-b.png)
+![Tìm a, b để đường thẳng gần mọi điểm nhất](assets/machine-learning/image/14-line-a-b.png)
 
 ### Simple và Multiple
 
 - Nếu chỉ có **một** đầu vào X: đó là **Simple Linear Regression**. Mối quan hệ được mô phỏng bằng **một đường thẳng** trong không gian hai chiều.
 - Nếu có **nhiều hơn một** đầu vào X: đó là **Multiple Linear Regression**. Với hai đầu vào, mô hình là **một mặt phẳng** trong không gian ba chiều; với nhiều đầu vào hơn nữa, đó là một siêu phẳng.
 
-![Simple: đường thẳng. Multiple: mặt phẳng](assets/image/11-simple-vs-multiple.png)
+![Simple: đường thẳng. Multiple: mặt phẳng](assets/machine-learning/image/11-simple-vs-multiple.png)
 
 ### Cách gọi tên X và y
 
@@ -109,7 +109,7 @@ Người ta có nhiều tên khác nhau để gọi đầu vào X và đầu ra 
 Vì sao y được gọi là *biến phụ thuộc*? Vì muốn dự đoán được giá trị của y, ta **phải phụ thuộc vào** các biến đầu vào X.
 
 <p align="center">
-  <img src="assets/gif/linear-regression-x-y.gif" alt="Khoanh tròn X (independent variable, feature) và Y (dependent variable, target)" width="560">
+  <img src="assets/machine-learning/gif/linear-regression-x-y.gif" alt="Khoanh tròn X (independent variable, feature) và Y (dependent variable, target)" width="560">
 </p>
 
 *Hình động: vòng tròn cam lần lượt chỉ vào trục **X** (độc lập, đặc trưng, đầu vào đã biết) và trục **Y** (phụ thuộc, mục tiêu, giá trị cần dự đoán).*
@@ -121,14 +121,14 @@ Chỉ với thuật toán đơn giản này, ta đã giải quyết được r�
 - Dựa vào **số năm kinh nghiệm** để dự đoán **mức lương** của một nhân viên: kinh nghiệm càng nhiều, lương càng cao.
 - Dựa vào **diện tích** căn nhà để dự đoán **giá** căn nhà: nhà càng rộng, giá càng cao.
 
-![Hai ví dụ cho Simple Linear Regression](assets/image/12-examples-simple.png)
+![Hai ví dụ cho Simple Linear Regression](assets/machine-learning/image/12-examples-simple.png)
 
 Nâng cao hơn một chút, với **multiple linear regression**, ta cho nhiều đầu vào cùng "ngắm" vào một mục tiêu:
 
 - Dựa vào **số năm kinh nghiệm *và* trình độ học vấn** để dự đoán mức lương. Hai yếu tố này như hai mũi phi tiêu cùng nhắm vào hồng tâm `salary`.
 - Dựa vào **diện tích *và* số tầng** để dự đoán giá nhà.
 
-![Hai ví dụ cho Multiple Linear Regression](assets/image/13-examples-multiple.png)
+![Hai ví dụ cho Multiple Linear Regression](assets/machine-learning/image/13-examples-multiple.png)
 
 ### Huấn luyện rồi dự đoán
 
@@ -146,7 +146,7 @@ Bây giờ có một nhân viên mới với **2 năm kinh nghiệm**. Ta thay v
 $$y = 2 \times 2 + 8 = 12 \text{ (triệu đồng)}$$
 
 <p align="center">
-  <img src="assets/gif/linear-regression.gif" alt="Đường thẳng dần khớp dữ liệu rồi dự đoán lương cho nhân viên 2 năm kinh nghiệm" width="720">
+  <img src="assets/machine-learning/gif/linear-regression.gif" alt="Đường thẳng dần khớp dữ liệu rồi dự đoán lương cho nhân viên 2 năm kinh nghiệm" width="720">
 </p>
 
 *Hình động: đường đỏ dịch chuyển dần về vị trí tối ưu. Các vạch đỏ mờ là sai số giữa đường thẳng và từng điểm dữ liệu, và MSE giảm dần. Khi đã khớp, ta dùng đường thẳng để dự đoán cho nhân viên mới (x = 2 → y = 12).*
@@ -163,7 +163,7 @@ Các $w$ gọi là **trọng số** (weight): hệ số đi kèm mỗi đặc tr
 
 Có một điểm cần chú ý: dù là simple hay multiple linear regression, **loss function** (hàm mất mát) thường được sử dụng đều là **Mean Squared Error (MSE)**. Nghĩa là mô hình sẽ tập trung **tối thiểu hóa trung bình của bình phương sai số** giữa giá trị thực tế và giá trị dự đoán.
 
-![Công thức MSE: Mean, Error, Squared](assets/image/04-mse-formula.png)
+![Công thức MSE: Mean, Error, Squared](assets/machine-learning/image/04-mse-formula.png)
 
 $$\text{MSE} = \frac{1}{n}\sum_{i=1}^{n}\left(Y_i - \hat{Y}_i\right)^2$$
 
@@ -171,7 +171,7 @@ $$\text{MSE} = \frac{1}{n}\sum_{i=1}^{n}\left(Y_i - \hat{Y}_i\right)^2$$
 
 **Ví dụ tính tay.** Với đường $y = 2x + 8$ và 4 điểm dữ liệu như hình, ta lần lượt tính sai số, bình phương, rồi lấy trung bình:
 
-![Tính MSE từng bước với 4 điểm dữ liệu](assets/image/15-mse-worked-example.png)
+![Tính MSE từng bước với 4 điểm dữ liệu](assets/machine-learning/image/15-mse-worked-example.png)
 
 > 💡 Nhiều người đọc nhầm thành "mean square root", nhưng đúng ra là **Mean Squared Error**. Chữ "Root" (căn bậc hai) chỉ xuất hiện ở biến thể RMSE.
 >
@@ -183,7 +183,7 @@ Linear Regression là thuật toán **đơn giản, dễ hiểu**, và trong nhi
 
 Nhưng với những bộ dữ liệu phức tạp hơn, nó sẽ bộc lộ hạn chế. Khi mối quan hệ giữa x và y phức tạp hơn, việc cố gắng tìm một **đường thẳng** đi gần tất cả các điểm dữ liệu là **bất khả thi**: đường đỏ không đủ tốt, đường tím cũng vậy (hình bên trái). Lúc này ta cần những thuật toán khác, có thể học được những mối quan hệ phức tạp hơn giữa x và y. Và cái tên đầu tiên ta gặp chính là **Polynomial Regression** (hình bên phải).
 
-![Linear không đủ tốt, Polynomial uốn cong theo dữ liệu](assets/chart/linear-vs-polynomial.png)
+![Linear không đủ tốt, Polynomial uốn cong theo dữ liệu](assets/machine-learning/chart/linear-vs-polynomial.png)
 
 ---
 
@@ -196,20 +196,20 @@ $$y = w_0 + w_1x + w_2x^2 + w_3x^3 + \dots + w_nx^n = \sum_{i=0}^{n} w_i x^i$$
 Thuật toán được đặc trưng bởi giá trị **n**, là **bậc cao nhất** của biến x. Khi sử dụng, **chính ta phải quyết định n bằng bao nhiêu**.
 
 <p align="center">
-  <img src="assets/gif/linear-to-polynomial.gif" alt="Đường thẳng được uốn cong thành đường đa thức để khớp dữ liệu" width="720">
+  <img src="assets/machine-learning/gif/linear-to-polynomial.gif" alt="Đường thẳng được uốn cong thành đường đa thức để khớp dữ liệu" width="720">
 </p>
 
 *Hình động: cùng một bộ dữ liệu cong. Đường thẳng không đủ tốt, nhưng khi thêm các hạng tử bậc cao, đường đỏ uốn cong và bám sát dữ liệu.*
 
 Bậc n càng lớn thì đường cong càng "mềm dẻo" và càng uốn được nhiều chỗ:
 
-![Cùng một bộ dữ liệu, thử các bậc n = 1, 2, 3, 9](assets/chart/polynomial-degrees.png)
+![Cùng một bộ dữ liệu, thử các bậc n = 1, 2, 3, 9](assets/machine-learning/chart/polynomial-degrees.png)
 
 ### ⚠️ Đừng nhầm công thức của Multiple Linear và Polynomial
 
 Hai công thức này nhìn rất giống nhau, nhưng chúng **khác nhau** (dấu ≠ đỏ ở giữa hình):
 
-![Multiple Linear Regression khác Polynomial Regression ở vị trí của chỉ số i](assets/image/05-multiple-vs-polynomial.png)
+![Multiple Linear Regression khác Polynomial Regression ở vị trí của chỉ số i](assets/machine-learning/image/05-multiple-vs-polynomial.png)
 
 - Trong **Multiple Linear Regression**, chỉ số của x nằm **ở phía dưới** (*subscript*). Chỉ số này dùng để **phân biệt các biến đầu vào X khác nhau**: $x_1$ là đặc trưng thứ nhất, $x_2$ là đặc trưng thứ hai…
 - Trong **Polynomial Regression**, chỉ số của x nằm **ở phía trên** (*superscript*). Lúc này nó nói về **bậc (số mũ)** của chính biến x tương ứng: $x^2$ là x bình phương, $x^3$ là x lập phương…
@@ -229,7 +229,7 @@ Giả sử ta có một bộ dữ liệu chỉ có **6 data point** (6 điểm d
 - Một mô hình có bậc cao nhất là **bậc 2** (đường màu **vàng**, `n = 2`).
 - Một mô hình có bậc cao nhất là **bậc 10** (đường màu **đỏ**, `n = 10`).
 
-![Overfitting: đường bậc 2 (vàng) và bậc 10 (đỏ) trên 6 điểm dữ liệu](assets/chart/overfitting-bac2-vs-bac10.png)
+![Overfitting: đường bậc 2 (vàng) và bậc 10 (đỏ) trên 6 điểm dữ liệu](assets/machine-learning/chart/overfitting-bac2-vs-bac10.png)
 
 *Hình minh họa: đường đỏ dao động mạnh giữa các điểm để đi qua tất cả.*
 
@@ -241,10 +241,10 @@ Nếu so sánh, với dữ liệu đang có thì sai số của đường đỏ 
 
 Đặt ba mức độ phức tạp cạnh nhau sẽ thấy rõ:
 
-![Underfitting, vừa phải, overfitting](assets/chart/underfit-good-overfit.png)
+![Underfitting, vừa phải, overfitting](assets/machine-learning/chart/underfit-good-overfit.png)
 
 <p align="center">
-  <img src="assets/gif/overfitting.gif" alt="Tăng bậc đa thức từ 1 đến 10: sai số huấn luyện về 0 nhưng sai số dữ liệu mới tăng" width="780">
+  <img src="assets/machine-learning/gif/overfitting.gif" alt="Tăng bậc đa thức từ 1 đến 10: sai số huấn luyện về 0 nhưng sai số dữ liệu mới tăng" width="780">
 </p>
 
 *Hình động: tăng dần bậc đa thức từ 1 đến 10. Từ bậc 5 trở đi, đường cong đi qua mọi điểm huấn luyện (sai số xanh ≈ 0) nhưng sai số trên dữ liệu mới (đỏ) tăng vọt. Các chấm xám nhỏ là dữ liệu mới. Số liệu do mình tạo để minh họa.*
@@ -255,7 +255,7 @@ Overfitting nghĩa là: trong quá trình **huấn luyện**, thuật toán có 
 
 Nó giống hồi học phổ thông: nếu trong quá trình học ta chỉ **học vẹt**, ta có thể được điểm rất cao khi làm bài tập. Nhưng đến lúc đi thi, gặp những bài toán mới, ta lại bị điểm rất thấp.
 
-![Học vẹt: điểm ôn bài cao, điểm đi thi thấp](assets/chart/hoc-vet-vs-hieu-bai.png)
+![Học vẹt: điểm ôn bài cao, điểm đi thi thấp](assets/machine-learning/chart/hoc-vet-vs-hieu-bai.png)
 
 ### Cách khắc phục
 
@@ -274,7 +274,7 @@ Các kỹ thuật như vậy được gọi chung là **Regularization** (chính
 
 Để hiểu Regularization hoạt động thế nào, hãy nhìn vào công thức dưới đây.
 
-![Cost function = Loss + L2 weight penalty](assets/image/06-regularization-cost-function.png)
+![Cost function = Loss + L2 weight penalty](assets/machine-learning/image/06-regularization-cost-function.png)
 
 ### Hai thành phần của hàm chi phí
 
@@ -298,12 +298,12 @@ Hai thành phần **loss** và **regularization** rõ ràng là **đối nghịc
 - Nếu các trọng số $w_j$ **bé**: thành phần thứ hai **bé**, nhưng thành phần thứ nhất **lớn**.
 
 <p align="center">
-  <img src="assets/gif/regularization-balance.gif" alt="Loss và Regularization đối nghịch nhau khi trọng số lớn hoặc bé" width="760">
+  <img src="assets/machine-learning/gif/regularization-balance.gif" alt="Loss và Regularization đối nghịch nhau khi trọng số lớn hoặc bé" width="760">
 </p>
 
 Vậy bài toán bây giờ trở thành: **làm sao tìm được một điểm cân bằng**, một bộ trọng số $w_j$ sao cho **tổng của hai thành phần này càng bé càng tốt**.
 
-![Loss và Regularization đối nghịch nhau; tổng nhỏ nhất ở điểm cân bằng](assets/chart/loss-vs-regularization.png)
+![Loss và Regularization đối nghịch nhau; tổng nhỏ nhất ở điểm cân bằng](assets/machine-learning/chart/loss-vs-regularization.png)
 
 *Đường cong minh họa do mình vẽ để thấy ý tưởng "đối nghịch → cân bằng".*
 
@@ -311,7 +311,7 @@ Vậy bài toán bây giờ trở thành: **làm sao tìm được một điểm
 
 ### Ba kỹ thuật regularization chính
 
-![Công thức L1 (Lasso) và L2 (Ridge)](assets/image/07-l1-l2-formula.png)
+![Công thức L1 (Lasso) và L2 (Ridge)](assets/machine-learning/image/07-l1-l2-formula.png)
 
 1. **L1 Regularization**, còn gọi là **Lasso**: thành phần regularization được tính bằng **tổng các trị tuyệt đối** của các trọng số, $\lambda\sum_j |w_j|$.
 2. **L2 Regularization**, còn gọi là **Ridge**: thành phần regularization được tính bằng **tổng bình phương** của các trọng số, $\lambda\sum_j w_j^2$.
@@ -319,20 +319,20 @@ Vậy bài toán bây giờ trở thành: **làm sao tìm được một điểm
 
 Hình dưới cho thấy mỗi kỹ thuật "giam" các trọng số trong một vùng khác nhau: hình tròn (Ridge), hình thoi (Lasso), hình thoi cong (Elastic Net). Các đường elip xanh là đường đồng mức của Loss; nghiệm là nơi elip chạm vào vùng ràng buộc. Hình thoi có **đỉnh nhọn nằm trên trục**, nên rất dễ chạm đúng đỉnh và cho một trọng số bằng 0. Đó là lý do Lasso loại được đặc trưng, còn Ridge thì không.
 
-![Hình học của Ridge, Lasso, Elastic Net](assets/chart/elastic-net-geometry.png)
+![Hình học của Ridge, Lasso, Elastic Net](assets/machine-learning/chart/elastic-net-geometry.png)
 
 ### Lasso khác Ridge ở đâu?
 
 Hình bên dưới so sánh giá trị của các trọng số. Bên trái là các trọng số trong mô hình linear regression **trước khi** áp dụng regularization (**Normal**). Tiếp theo là sau khi áp dụng **Lasso**, rồi sau khi áp dụng **Ridge**. Trọng số nào càng lớn, tương ứng đoạn thẳng càng dài, thì đặc trưng (biến x) đi kèm trọng số đó càng ảnh hưởng nhiều đến dự đoán cuối cùng.
 
-![Trọng số: Normal, Lasso, Ridge](assets/chart/normal-lasso-ridge.png)
+![Trọng số: Normal, Lasso, Ridge](assets/machine-learning/chart/normal-lasso-ridge.png)
 
 **Lasso** có xu hướng **ép giá trị của một vài trọng số về 0**. Khi đó các đặc trưng tương ứng sẽ **không còn ảnh hưởng gì** đến dự đoán cuối cùng nữa. Như trong ví dụ này, sau khi áp dụng Lasso, trọng số thứ nhất và trọng số thứ năm trở về 0 (các vòng tròn xanh), nên hai đặc trưng đó không còn một chút đóng góp nào vào dự đoán của mô hình. Nhờ vậy, Lasso thường được dùng trong **Feature Selection** (chọn lọc đặc trưng).
 
 Ở một chiều hướng khác, **Ridge** có xu hướng **làm giảm độ lớn của tất cả các trọng số**. Điều đó có nghĩa là ta làm giảm ảnh hưởng của mọi đặc trưng đến dự đoán cuối cùng, nhưng **không loại bỏ hoàn toàn** bất kỳ đặc trưng nào.
 
 <p align="center">
-  <img src="assets/gif/lasso-ridge-lambda.gif" alt="Tăng λ: Lasso ép trọng số về 0, Ridge co nhỏ đều" width="780">
+  <img src="assets/machine-learning/gif/lasso-ridge-lambda.gif" alt="Tăng λ: Lasso ép trọng số về 0, Ridge co nhỏ đều" width="780">
 </p>
 
 *Hình động: tăng dần λ. Bên trái, Lasso lần lượt đưa các trọng số nhỏ về đúng 0 (vòng tròn xanh). Bên phải, Ridge chỉ co nhỏ tất cả theo tỉ lệ. Nét đứt xám là trọng số ban đầu. Số liệu do mình tạo để minh họa.*
@@ -379,7 +379,7 @@ Một cách là: tìm cách **ánh xạ** giá trị output của linear regress
 
 $$(-\infty, +\infty) \longrightarrow (0, 1)$$
 
-![Từ đường thẳng không giới hạn sang đường sigmoid trong (0, 1)](assets/chart/linear-to-sigmoid.png)
+![Từ đường thẳng không giới hạn sang đường sigmoid trong (0, 1)](assets/machine-learning/chart/linear-to-sigmoid.png)
 
 Sau đó ta đặt ra một **giá trị ngưỡng** (threshold), ví dụ **0.5**:
 
@@ -396,7 +396,7 @@ $$\sigma(z) = \frac{1}{1 + e^{-z}}$$
 
 Hàm sigmoid nhận input z là một giá trị bất kỳ trong $(-\infty, +\infty)$ và tạo ra output là một giá trị nằm trong khoảng **(0, 1)**.
 
-![Đồ thị hàm sigmoid](assets/chart/sigmoid-function.png)
+![Đồ thị hàm sigmoid](assets/machine-learning/chart/sigmoid-function.png)
 
 Quay lại bài toán của ta: input của hàm sigmoid chính là output của linear regression, tức $z = ax + b$. Do đó output của cả mô hình là:
 
@@ -404,7 +404,7 @@ $$\hat{p} = \sigma(ax + b) = \frac{1}{1 + e^{-(ax + b)}}$$
 
 Trên dữ liệu thật, các điểm class 0 nằm ở mức y = 0, các điểm class 1 nằm ở mức y = 1, và đường cong đỏ chính là $\sigma(ax+b)$:
 
-![Logistic Regression: đường sigmoid và ngưỡng 0.5](assets/chart/sigmoid-logistic.png)
+![Logistic Regression: đường sigmoid và ngưỡng 0.5](assets/machine-learning/chart/sigmoid-logistic.png)
 
 ### Ví dụ: một điểm dữ liệu mới
 
@@ -412,10 +412,10 @@ Trên dữ liệu thật, các điểm class 0 nằm ở mức y = 0, các đi�
 
 Ta so sánh 0.85 với ngưỡng 0.5: thấy **0.85 lớn hơn 0.5**, do đó ta kết luận điểm dữ liệu này thuộc về **class số 1**.
 
-![Điểm mới cho σ = 0.85, lớn hơn ngưỡng 0.5, nên thuộc Class 1](assets/chart/logistic-example-085.png)
+![Điểm mới cho σ = 0.85, lớn hơn ngưỡng 0.5, nên thuộc Class 1](assets/machine-learning/chart/logistic-example-085.png)
 
 <p align="center">
-  <img src="assets/gif/logistic-regression.gif" alt="Điểm dữ liệu mới đi qua ax+b, sigmoid rồi so với ngưỡng 0.5" width="720">
+  <img src="assets/machine-learning/gif/logistic-regression.gif" alt="Điểm dữ liệu mới đi qua ax+b, sigmoid rồi so với ngưỡng 0.5" width="720">
 </p>
 
 *Hình động: điểm đầu tiên cho σ = 0.85 > 0.5 → Class 1; điểm thứ hai cho σ = 0.20 < 0.5 → Class 0.*
@@ -446,13 +446,13 @@ clf.predict_proba(X_new)                 # xác suất cho từng class
 
 Vừa rồi ta áp dụng Logistic Regression để giải quyết bài toán **binary classification**, tức bài toán chỉ có hai class. Vậy nếu bài toán phân loại có **nhiều hơn hai class** thì sao? Lúc này ta có một phiên bản mở rộng gọi là **Multinomial Logistic Regression**.
 
-![Dữ liệu 2 class dùng 1 phương trình; 4 class dùng 4 phương trình](assets/chart/binary-vs-multiclass-data.png)
+![Dữ liệu 2 class dùng 1 phương trình; 4 class dùng 4 phương trình](assets/machine-learning/chart/binary-vs-multiclass-data.png)
 
 ### So sánh hai thuật toán
 
 Hình dưới đặt hai thuật toán cạnh nhau: bên trái là Logistic Regression cho binary classification, bên phải là Multinomial Logistic Regression khi có nhiều hơn hai class.
 
-![Logistic Regression và Multinomial Logistic Regression](assets/image/03-logistic-vs-multinomial.png)
+![Logistic Regression và Multinomial Logistic Regression](assets/machine-learning/image/03-logistic-vs-multinomial.png)
 
 **Khác biệt thứ nhất: số phương trình.**
 Trong Logistic Regression ta chỉ có **duy nhất một** phương trình là $ax + b$. Còn trong Multinomial Logistic Regression ta có **K phương trình khác nhau**, với K là số lượng class. Ví dụ ở đây có 4 class thì ta có 4 phương trình:
@@ -468,16 +468,16 @@ $$\text{softmax}(z_i) = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}$$
 
 Tác dụng của hàm softmax là ánh xạ **input là một vector** với các phần tử có giá trị trong $(-\infty, +\infty)$ thành **một vector output** có các phần tử là giá trị nằm trong khoảng **từ 0 đến 1**, và **tổng của các phần tử này đúng bằng 1**.
 
-![Softmax: từ vector điểm thô sang vector xác suất](assets/image/08-softmax-layer.png)
+![Softmax: từ vector điểm thô sang vector xác suất](assets/machine-learning/image/08-softmax-layer.png)
 
 Nhờ đặc điểm này, output của hàm softmax thường được diễn giải như **xác suất mà mô hình dự đoán cho từng class**. Như trong ví dụ trên (năm class), mô hình dự đoán rằng điểm dữ liệu có khả năng **2% thuộc về class số 1, 90% thuộc về class số 2, 5% thuộc về class số 3, 1% thuộc về class số 4 và 2% thuộc về class số 5**. Tương tự Logistic Regression, trong Multinomial Logistic Regression ta cũng chọn phần tử có **giá trị lớn nhất** (class số 2, vì điểm 5.1 cao nhất) làm dự đoán cuối cùng.
 
 **Tính từng bước.** Bước 1: lấy $e^{z}$ cho từng phần tử (luôn dương). Bước 2: cộng tất cả lại được 181.73. Bước 3: chia từng $e^{z}$ cho tổng đó, ta được xác suất.
 
-![Softmax tính từng bước từ vector 1.3, 5.1, 2.2, 0.7, 1.1](assets/image/16-softmax-steps.png)
+![Softmax tính từng bước từ vector 1.3, 5.1, 2.2, 0.7, 1.1](assets/machine-learning/image/16-softmax-steps.png)
 
 <p align="center">
-  <img src="assets/gif/softmax.gif" alt="Tăng điểm của Class 2 thì xác suất của nó tăng, các class khác giảm, tổng luôn bằng 1" width="720">
+  <img src="assets/machine-learning/gif/softmax.gif" alt="Tăng điểm của Class 2 thì xác suất của nó tăng, các class khác giảm, tổng luôn bằng 1" width="720">
 </p>
 
 *Hình động: nâng dần điểm thô của Class 2 từ −1 đến 5.1. Xác suất của Class 2 tăng lên, các class còn lại tự động bị "nhường" bớt, và tổng luôn bằng 1.*
@@ -496,7 +496,7 @@ Trước khi đến với thuật toán tiếp theo, ta hãy nói về một đ�
 
 $$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$$
 
-![Định lý Bayes](assets/image/17-bayes-theorem.png)
+![Định lý Bayes](assets/machine-learning/image/17-bayes-theorem.png)
 
 ### Bài toán: phân loại cảm xúc của một đoạn text
 
@@ -504,7 +504,7 @@ Bây giờ quay lại với bài toán **binary classification** (chỉ có hai 
 
 Ví dụ đoạn text đầu vào là *"You are pretty annoying"*, tiếng Việt nghĩa là *"Mày khá là phiền phức"*. Về bản chất, đoạn text được tạo thành từ **các từ riêng lẻ**. Ta sẽ xem xét một cách tiếp cận: nếu một đoạn text chứa các từ `you`, `are`, `pretty`, `annoying` thì xác suất đoạn text này mang ý nghĩa tích cực là bao nhiêu phần trăm, và xác suất mang ý nghĩa tiêu cực là bao nhiêu phần trăm?
 
-![Phân loại cảm xúc: words đi vào Classifier, ra Positive hoặc Negative](assets/image/18-nb-sentence.png)
+![Phân loại cảm xúc: words đi vào Classifier, ra Positive hoặc Negative](assets/machine-learning/image/18-nb-sentence.png)
 
 Rõ ràng thứ ta cần tính là **xác suất có điều kiện**, nên ta dựa vào định lý Bayes:
 
@@ -529,13 +529,13 @@ Nhờ giả thuyết độc lập, vế bên phải được viết đơn giản
 
 $$P(\text{words} \mid \text{Pos}) = P(\text{you} \mid \text{Pos}) \times P(\text{are} \mid \text{Pos}) \times P(\text{pretty} \mid \text{Pos}) \times P(\text{annoying} \mid \text{Pos})$$
 
-![Từ Bayes Theorem đến Naive Bayes: các từ được coi là độc lập](assets/image/19-naive-bayes-chain.png)
+![Từ Bayes Theorem đến Naive Bayes: các từ được coi là độc lập](assets/machine-learning/image/19-naive-bayes-chain.png)
 
 Công thức này dễ tính toán hơn rất nhiều so với công thức ban đầu.
 
 **Ví dụ số.** Giả sử từ dữ liệu huấn luyện, ta đã đếm được xác suất xuất hiện của từng từ trong mỗi class (các số dưới đây là số giả định để minh họa). Ta nhân bốn xác suất của mỗi class lại với nhau rồi chuẩn hóa. Từ *annoying* hiếm gặp trong các đoạn tích cực nhưng thường gặp trong các đoạn tiêu cực, nên kết quả nghiêng hẳn về **Negative**:
 
-![Ví dụ số: nhân các xác suất của từng từ rồi chuẩn hóa](assets/image/32-nb-numeric-example.png)
+![Ví dụ số: nhân các xác suất của từng từ rồi chuẩn hóa](assets/machine-learning/image/32-nb-numeric-example.png)
 
 > 💡 Hai class đều có chung mẫu số $P(\text{words})$, nên khi chỉ cần **so sánh** hai class, ta có thể bỏ qua nó. Chỉ cần so sánh tích ở tử số rồi chuẩn hóa như hình trên.
 
@@ -549,7 +549,7 @@ Dựa vào đặc điểm và tính chất khác nhau của các đặc trưng (
 
 Hình dưới lấy câu *"The boy knows the boy sitting next to the table"* làm ví dụ cho hai biến thể đầu, và hai đường cong hình chuông cho biến thể thứ ba:
 
-![Multinomial, Bernoulli và Gaussian Naive Bayes](assets/image/20-nb-variants.png)
+![Multinomial, Bernoulli và Gaussian Naive Bayes](assets/machine-learning/image/20-nb-variants.png)
 
 Cả ba phiên bản đều có class tương ứng trong scikit-learn:
 
@@ -574,11 +574,11 @@ Từ đầu bài cho đến giờ, ta mới đi qua các thuật toán dành cho
 
 Decision Tree về cơ bản có cấu trúc dạng cây. Nó được tạo thành từ các **Decision Node** (nút quyết định) và các **Leaf Node** (nút lá). Trong tất cả các Decision Node có một nút đặc biệt là **Root Node**, là gốc của toàn bộ cây.
 
-![Cấu trúc của Decision Tree: Root Node, Decision Node, Leaf Node](assets/image/21-decision-tree-structure.png)
+![Cấu trúc của Decision Tree: Root Node, Decision Node, Leaf Node](assets/machine-learning/image/21-decision-tree-structure.png)
 
 Decision Tree được đặc biệt yêu thích để giải thích thuật toán cho những người trái ngành, vì nó rất **trực quan và dễ hiểu**. Ví dụ, đây là một cây quyết định dùng để dự đoán hoặc gợi ý xem một công ty có nên nhận các ứng viên hay không, dựa vào profile của họ. Với mỗi ứng viên, ta dựa vào các thông tin như: có bằng đại học hay không, nếu có thì có bằng giỏi hay không, có chứng chỉ ngoại ngữ (IELTS) hay không, có kinh nghiệm làm việc hay không.
 
-![Cây quyết định chọn ứng viên](assets/image/22-decision-tree-hiring.png)
+![Cây quyết định chọn ứng viên](assets/machine-learning/image/22-decision-tree-hiring.png)
 
 *Các số vàng và hồng cạnh mỗi nút là số lượng ứng viên đi vào từng nhánh (Yes / No), và ở nút lá là số người công ty đã nhận (vàng) và đã từ chối (hồng).*
 
@@ -596,7 +596,7 @@ Trong quá trình xây dựng cây, ta sẽ phải **liên tục đặt các câ
 4. Với nhánh có bằng đại học nhưng không phải bằng giỏi (500 người), nếu tỉ lệ nhận / từ chối rất lệch (ví dụ nhận 450, từ chối 50, hoặc ngược lại nhận 20, từ chối 480) thì ta cũng có thể quyết định luôn. Còn nếu **chưa quá lệch** thì ta tiếp tục đặt thêm câu hỏi, ví dụ: ứng viên có chứng chỉ IELTS hay không? Trong 500 người, có 200 người có và 300 người không, ta lại phân nhánh tiếp.
 
 <p align="center">
-  <img src="assets/gif/decision-tree-build.gif" alt="Cây quyết định được xây dựng từng bước" width="760">
+  <img src="assets/machine-learning/gif/decision-tree-build.gif" alt="Cây quyết định được xây dựng từng bước" width="760">
 </p>
 
 Ở mỗi nhánh, ta phải cân nhắc: **tiếp tục phân nhánh** (đặt thêm câu hỏi) hay **đưa ra quyết định luôn**. Nếu muốn quyết định luôn, ta dùng **quy tắc đa số**. Rất đơn giản: ví dụ trong 200 người có chứng chỉ IELTS, có 120 người công ty nhận và 80 người công ty từ chối. Vì 120 lớn hơn 80, nên ta quyết định **nhận**. Tức là trong tương lai, ứng viên có bằng đại học nhưng không phải bằng giỏi, mà có chứng chỉ IELTS, thì ta sẽ nhận.
@@ -635,7 +635,7 @@ $$\text{Gini}_{\text{Age}} = \frac{0.48 \times 5 + 0 \times 4 + 0.48 \times 5}{1
 
 Ta làm tương tự cho các feature còn lại, rồi so sánh tất cả. **Feature nào có Gini Impurity thấp nhất thì được chọn.** Ở đây feature **Age (0.343)** thấp hơn Income (0.440), Student (0.367) và Credit Rating (0.429), nên Age được chọn.
 
-![Gini Impurity của bốn feature, Age thấp nhất](assets/image/23-gini-bank-example.png)
+![Gini Impurity của bốn feature, Age thấp nhất](assets/machine-learning/image/23-gini-bank-example.png)
 
 Ngoài Gini Impurity, ta cũng có thể dùng các chỉ số khác, ví dụ **Entropy**, để quyết định ở mỗi Decision Node feature nào là tốt nhất:
 
@@ -643,7 +643,7 @@ $$\text{Entropy} = \sum_{i=1}^{C} -p_i \log_2(p_i)$$
 
 Hình dưới so sánh hai chỉ số. Cả hai đều bằng 0 khi nút "thuần" (toàn một class) và cao nhất khi hai class chia đều:
 
-![Công thức và đồ thị Gini Impurity, Entropy](assets/chart/gini-entropy.png)
+![Công thức và đồ thị Gini Impurity, Entropy](assets/machine-learning/chart/gini-entropy.png)
 
 ### Ưu điểm, nhược điểm
 
@@ -658,7 +658,7 @@ Decision Tree về lý thuyết áp dụng được cho cả classification lẫ
 
 **Underfitting** là hiện tượng **đối lập** với overfitting. Trong underfitting, dữ liệu quá phức tạp trong khi mô hình lại quá đơn giản, nên mô hình không đủ khả năng tổng quát hóa xu hướng của dữ liệu:
 
-![Underfitting (đường quá đơn giản) và Overfitting (đường quá phức tạp)](assets/chart/underfit-overfit-classification.png)
+![Underfitting (đường quá đơn giản) và Overfitting (đường quá phức tạp)](assets/machine-learning/chart/underfit-overfit-classification.png)
 
 Trong scikit-learn, Decision Tree có hai class cho hai bài toán:
 
@@ -682,7 +682,7 @@ Random Forest kết hợp nhiều Decision Tree lại với nhau. Mỗi Decision
 - **Classification:** dùng **majority vote**. Class nào được **đa số** các cây bình chọn thì là dự đoán cuối cùng. Ví dụ ở đây ta áp dụng Random Forest vào bài toán phân loại chó và mèo: ba cây chọn "chó", một cây chọn "mèo" nên kết quả là **chó**.
 - **Regression:** dùng **averaging**, tức tính **giá trị trung bình** dự đoán của tất cả các cây. Ví dụ áp dụng vào bài toán dự đoán nhiệt độ ngoài trời, bốn cây dự đoán 29°C, 31°C, 30°C, 32°C, nên kết quả là 30.5°C.
 
-![Random Forest: majority vote cho classification, averaging cho regression](assets/image/24-random-forest-flow.png)
+![Random Forest: majority vote cho classification, averaging cho regression](assets/machine-learning/image/24-random-forest-flow.png)
 
 ### Làm sao để mỗi cây khác nhau? Bootstrapping
 
@@ -691,7 +691,7 @@ Có một điểm cần chú ý. Để việc kết hợp nhiều Decision Tree 
 Để có được các bộ dữ liệu khác nhau, ta dùng một kỹ thuật gọi là **bootstrapping**. Về bản chất, đây là phương pháp **lấy mẫu có hoàn lại** từ bộ dữ liệu gốc: ta lấy mẫu có hoàn lại nhiều lần để tạo ra nhiều bộ dữ liệu con khác nhau, mỗi bộ dữ liệu con được dùng để huấn luyện một Decision Tree. Hình động dưới đây minh họa việc tạo bốn tập con từ tập dữ liệu gốc: để ý một điểm có thể được chọn nhiều lần, hoặc không được chọn lần nào.
 
 <p align="center">
-  <img src="assets/gif/bootstrapping.gif" alt="Bootstrapping: lấy mẫu có hoàn lại để tạo 4 tập dữ liệu con" width="720">
+  <img src="assets/machine-learning/gif/bootstrapping.gif" alt="Bootstrapping: lấy mẫu có hoàn lại để tạo 4 tập dữ liệu con" width="720">
 </p>
 
 ### Làm sao để các cây còn đa dạng hơn? Chọn feature ngẫu nhiên
@@ -700,7 +700,7 @@ Có một điểm cần chú ý. Để việc kết hợp nhiều Decision Tree 
 
 Ví dụ ta có bốn feature khác nhau. Nếu xây dựng một Decision Tree đơn lẻ bình thường, tại mỗi Decision Node ta được chọn feature tốt nhất trong cả bốn feature. Nhưng nếu đang xây dựng cây số 3 trong Random Forest, thì tại mỗi Decision Node ta **chỉ được chọn feature tốt nhất trong ba feature ngẫu nhiên** mà thôi. Điều này làm tăng sự đa dạng giữa các cây, và từ đó làm đa dạng các dự đoán của chúng.
 
-![Decision Tree đơn lẻ chọn trong 4 feature; cây trong Random Forest chỉ chọn trong 3 feature ngẫu nhiên](assets/image/25-random-forest-features.png)
+![Decision Tree đơn lẻ chọn trong 4 feature; cây trong Random Forest chỉ chọn trong 3 feature ngẫu nhiên](assets/machine-learning/image/25-random-forest-features.png)
 
 ### Ưu điểm, nhược điểm
 
@@ -733,14 +733,14 @@ Với bài toán phân loại, mục tiêu của SVM là tìm ra **một đườ
 Trong SVM, các điểm dữ liệu thuộc về các class mà **gần đường phân cách tối ưu nhất** được gọi là **support vector** (vector hỗ trợ). Vì sao gọi là support vector? Vì chúng chính là những thành phần **quyết định vị trí**, hay nói chính xác hơn là quyết định **công thức** của đường phân cách tối ưu. Ví dụ trong không gian hai chiều, đường phân cách tối ưu có công thức $y = ax + b$ thì các support vector sẽ quyết định xem $a$ và $b$ bằng bao nhiêu.
 
 <p align="center">
-  <img src="assets/gif/svm-margin.gif" alt="SVM: đường phân cách tối ưu, margin và support vector" width="680">
+  <img src="assets/machine-learning/gif/svm-margin.gif" alt="SVM: đường phân cách tối ưu, margin và support vector" width="680">
 </p>
 
-![Support vector là các điểm được khoanh đỏ, nằm sát margin](assets/chart/svm-support-vectors.png)
+![Support vector là các điểm được khoanh đỏ, nằm sát margin](assets/machine-learning/chart/svm-support-vectors.png)
 
 Các đường phân cách được gọi là **hyperplane**, tiếng Việt gọi là **siêu phẳng**; đường phân cách tối ưu gọi là **optimal hyperplane**, **siêu phẳng tối ưu**. Hình dạng của siêu phẳng tùy thuộc vào không gian nó đang nằm. Chú ý: **số chiều của siêu phẳng bao giờ cũng kém số chiều của không gian là một**. Trong không gian hai chiều, siêu phẳng là một đường thẳng (1 chiều). Trong không gian ba chiều, siêu phẳng là một mặt phẳng (2 chiều).
 
-![Siêu phẳng: đường thẳng trong 2D, mặt phẳng trong 3D](assets/chart/svm-hyperplane.png)
+![Siêu phẳng: đường thẳng trong 2D, mặt phẳng trong 3D](assets/machine-learning/chart/svm-hyperplane.png)
 
 ### Hai thách thức và cách giải quyết
 
@@ -748,7 +748,7 @@ Trong các bộ dữ liệu thực tế, SVM phải đối mặt với hai thác
 
 **Thách thức 1: không phải lúc nào cũng tìm được đường phân cách hoàn hảo.** Không phải lúc nào SVM cũng có thể tìm được một đường phân cách tối ưu để phân chia **hoàn hảo** tất cả các điểm dữ liệu mà không sai sót một chút nào. Để giải quyết, trong quá trình xây dựng và huấn luyện SVM, ta thiết lập một **hyperparameter** (siêu tham số) gọi là **C**. Giá trị này là cái **ngưỡng** mà ta chấp nhận: SVM của ta sẽ có **một vài phân loại sai**, miễn là dưới ngưỡng này là được.
 
-![Hyperparameter C: chấp nhận phân loại sai thì margin rộng hơn](assets/chart/svm-hyperparameter-c.png)
+![Hyperparameter C: chấp nhận phân loại sai thì margin rộng hơn](assets/machine-learning/chart/svm-hyperparameter-c.png)
 
 > 💡 Trong scikit-learn, `C` hoạt động như một mức "phạt" cho điểm bị phân loại sai: `C` **càng lớn** thì càng ít chấp nhận sai (margin hẹp, dễ overfit); `C` **càng nhỏ** thì chấp nhận sai nhiều hơn (margin rộng).
 
@@ -756,11 +756,11 @@ Trong các bộ dữ liệu thực tế, SVM phải đối mặt với hai thác
 
 Như trong ví dụ này: ở không gian gốc (hai chiều), dữ liệu không thể được phân chia tuyến tính. Ta dùng kernel trick đưa nó lên không gian **ba chiều**, và ở đó dữ liệu có thể được phân chia tuyến tính thông qua **một mặt phẳng**.
 
-![Kernel trick: từ không gian 2 chiều lên 3 chiều để chia bằng một mặt phẳng](assets/chart/svm-kernel-trick.png)
+![Kernel trick: từ không gian 2 chiều lên 3 chiều để chia bằng một mặt phẳng](assets/machine-learning/chart/svm-kernel-trick.png)
 
 Hình trên là sơ đồ ý tưởng. Dưới đây là một ví dụ cụ thể với dữ liệu thật: hai class xếp thành hai vòng đồng tâm nên không thể chia bằng một đường thẳng. Nếu ta "nâng" mỗi điểm lên độ cao $z = x_1^2 + x_2^2$ thì các điểm ở xa tâm bị nâng cao hơn các điểm ở gần tâm, và một mặt phẳng nằm ngang chia được hai class.
 
-![Ví dụ cụ thể: nâng dữ liệu lên 3 chiều bằng z = x₁² + x₂²](assets/chart/svm-kernel-lift.png)
+![Ví dụ cụ thể: nâng dữ liệu lên 3 chiều bằng z = x₁² + x₂²](assets/machine-learning/chart/svm-kernel-lift.png)
 
 Còn **kernel trick là gì**, vì sao nó giúp tăng chiều dữ liệu, và vì sao sau khi tăng chiều ta lại phân chia dữ liệu tuyến tính dễ dàng hơn? Thật ra đây cũng là một kỹ thuật khá phức tạp và trong vài câu rất khó để giải thích tường minh, nên mình sẽ để dành riêng cho một bài viết khác.
 
@@ -785,7 +785,7 @@ Sau khi vừa tìm hiểu một thuật toán rất phức tạp như SVM, bây 
 
 Tất cả các thuật toán ta tìm hiểu từ đầu đến giờ đều tuân theo một **mô-típ chung**: ta cần dùng một **training data** (bộ dữ liệu huấn luyện) để huấn luyện mô hình, nhằm tìm ra một **đường phân cách** giúp phân chia các điểm dữ liệu thuộc các class khác nhau về các phía khác nhau của đường này. Tùy thuật toán, đường phân cách có những hình dạng khác nhau: đường thẳng, đường cong, đường gấp khúc, mặt phẳng, hoặc nhiều hình dạng khác. Sau quá trình huấn luyện, ta tìm được công thức của đường phân cách, và trong tương lai dùng nó để **dự đoán class** cho các điểm dữ liệu mới chưa từng thấy.
 
-![Mô-típ chung của các thuật toán trước: huấn luyện để tìm đường phân cách](assets/chart/all-algorithms-boundary.png)
+![Mô-típ chung của các thuật toán trước: huấn luyện để tìm đường phân cách](assets/machine-learning/chart/all-algorithms-boundary.png)
 
 Nhưng với KNN, ta đi theo một hướng tiếp cận **hoàn toàn khác**: **hoàn toàn không có quá trình huấn luyện**. Thay vào đó, tất cả các data point của bộ dữ liệu huấn luyện được **dùng trực tiếp** trong quá trình đem mô hình đi dự đoán cho các điểm dữ liệu mới.
 
@@ -798,20 +798,20 @@ Ví dụ ở đây ta vẫn có hai class: hình tròn và hình sao, và một 
 3. Đánh giá xem trong K điểm đó, **đa số** thuộc về class nào, thì gán class này cho điểm dữ liệu mới. Trong ví dụ này, điểm dữ liệu mới được gán cho class hình tròn.
 
 <p align="center">
-  <img src="assets/gif/knn-classification.gif" alt="KNN: tìm 3 láng giềng gần nhất rồi chọn class theo đa số" width="560">
+  <img src="assets/machine-learning/gif/knn-classification.gif" alt="KNN: tìm 3 láng giềng gần nhất rồi chọn class theo đa số" width="560">
 </p>
 
 ### Chọn K như thế nào?
 
 Trong các bài toán thực tế, việc lựa chọn số K phù hợp là **vô cùng quan trọng**. Vì nếu K **bé quá** thì thuật toán sẽ dễ bị **overfitting**, còn nếu K **lớn quá** thì thuật toán sẽ dễ bị **underfitting**.
 
-![K = 1 (overfitting), K = 9 (vừa), K = 81 (underfitting)](assets/chart/knn-k-values.png)
+![K = 1 (overfitting), K = 9 (vừa), K = 81 (underfitting)](assets/machine-learning/chart/knn-k-values.png)
 
 ### KNN cho bài toán Regression
 
 Nếu trong bài toán classification ta áp dụng quy tắc **majority vote**, thì trong bài toán regression ta áp dụng quy tắc **averaging**, tức là tính **trung bình** các giá trị của các điểm dữ liệu gần nhất. Nói chung tương tự như Random Forest. Ví dụ dưới đây, ba láng giềng gần nhất có giá trị 40, 35 và 37, nên dự đoán cho điểm mới là trung bình của chúng:
 
-![KNN Regression: lấy trung bình giá trị của K láng giềng](assets/chart/knn-regression.png)
+![KNN Regression: lấy trung bình giá trị của K láng giềng](assets/machine-learning/chart/knn-regression.png)
 
 ### Ưu điểm, nhược điểm
 
@@ -832,7 +832,7 @@ Từ đầu bài đến giờ, ta thấy hầu hết các thuật toán đã tì
 
 Cách tiếp cận này dựa trên một nhận định được thừa nhận rộng rãi: **việc kết hợp nhiều mô hình lại với nhau sẽ tốt hơn việc dùng các mô hình đơn lẻ**. Trong Ensemble Learning, ta có bốn kiểu chính: **Bagging**, **Boosting**, **Voting** và **Stacking**. Ta sẽ lần lượt tìm hiểu từng kiểu.
 
-![Ensemble Learning: nhiều mô hình đơn giản kết hợp thành một mô hình mạnh](assets/image/26-ensemble-overview.png)
+![Ensemble Learning: nhiều mô hình đơn giản kết hợp thành một mô hình mạnh](assets/machine-learning/image/26-ensemble-overview.png)
 
 ### 13.1 Bagging
 
@@ -842,7 +842,7 @@ Mỗi mô hình con được huấn luyện trên **một bộ dữ liệu con k
 
 Có một điểm cần chú ý: trong Bagging nói chung, cũng như trong Random Forest nói riêng, việc các mô hình con bị overfitting trên các tập dữ liệu con của chúng, hay nói cách khác là các mô hình con có **low bias nhưng high variance**, là chuyện hoàn toàn bình thường và là thứ ta đã lường trước. Sau khi kết hợp dự đoán của các mô hình con lại với nhau, thông qua **majority vote** (nếu là classification) hoặc **averaging** (nếu là regression), ta nâng cao được độ chính xác và đồng thời **làm giảm variance** của mô hình.
 
-![Bagging: các mô hình con học song song trên các tập con khác nhau](assets/image/27-bagging.png)
+![Bagging: các mô hình con học song song trên các tập con khác nhau](assets/machine-learning/image/27-bagging.png)
 
 ```python
 from sklearn.ensemble import BaggingClassifier, BaggingRegressor
@@ -863,12 +863,12 @@ Nói cụ thể:
 Làm sao để mô hình sau tập trung hơn vào các điểm mô hình trước dự đoán sai? Rất dễ: mô hình sau sẽ gán **trọng số cao hơn** cho những điểm dữ liệu mà mô hình trước dự đoán sai, và ngược lại gán trọng số **thấp hơn** cho những điểm mà mô hình trước đã dự đoán đúng rồi. Thông thường, trong Boosting, các mô hình sau có độ chính xác cao hơn các mô hình trước.
 
 <p align="center">
-  <img src="assets/gif/boosting.gif" alt="Boosting: điểm bị dự đoán sai được tăng trọng số cho mô hình sau" width="680">
+  <img src="assets/machine-learning/gif/boosting.gif" alt="Boosting: điểm bị dự đoán sai được tăng trọng số cho mô hình sau" width="680">
 </p>
 
 *Hình động: điểm càng to thì trọng số càng lớn. Các điểm khoanh đỏ là điểm mô hình vừa dự đoán sai, nên ở vòng sau chúng to hơn. Dữ liệu là số liệu mình tạo để minh họa.*
 
-![Boosting: các mô hình nối tiếp nhau, mô hình sau tập trung vào lỗi sai của mô hình trước](assets/image/28-boosting-flow.png)
+![Boosting: các mô hình nối tiếp nhau, mô hình sau tập trung vào lỗi sai của mô hình trước](assets/machine-learning/image/28-boosting-flow.png)
 
 Cuối cùng khi kết hợp dự đoán của các mô hình lại với nhau:
 
@@ -891,7 +891,7 @@ Trong Voting, người ta chia làm hai loại: **Hard Voting** và **Soft Votin
 - **Hard Voting:** mỗi mô hình con đưa ra dự đoán về **class** của riêng mình, rồi ta tổng hợp các dự đoán này theo **majority vote**.
 - **Soft Voting:** mỗi mô hình con, thay vì đưa ra dự đoán cụ thể là class nào, sẽ đưa ra dự đoán dưới dạng **xác suất**. Tức là nó dự đoán input đầu vào này có xác suất bao nhiêu phần trăm thuộc về class số 1, bao nhiêu phần trăm thuộc về class số 2. Cuối cùng ta tổng hợp bằng cách **cộng tổng xác suất** của mỗi class; class nào có tổng xác suất lớn hơn thì được chọn làm dự đoán cuối cùng.
 
-![Hard Voting: 3 phiếu cho hình tròn thắng 2 phiếu hình sao. Soft Voting: cộng xác suất, hình sao 295% thắng hình tròn 205%](assets/image/29-voting.png)
+![Hard Voting: 3 phiếu cho hình tròn thắng 2 phiếu hình sao. Soft Voting: cộng xác suất, hình sao 295% thắng hình tròn 205%](assets/machine-learning/image/29-voting.png)
 
 Ví dụ ở Soft Voting: nếu chỉ đếm phiếu, hình tròn thắng 3-2. Nhưng khi cộng xác suất, các mô hình "chắc chắn" (như mô hình dự đoán 90% hình sao) đóng góp nhiều hơn, nên tổng cuối cùng nghiêng về hình sao (295% so với 205%). Đó là lý do Soft Voting thường được ưu tiên khi các mô hình đều cho được xác suất.
 
@@ -914,7 +914,7 @@ Cuối cùng ta đến với **Stacking**. Trong Stacking, ta huấn luyện nhi
 - **Base models:** thuộc về nhiều loại khác nhau.
 - **Meta model:** chỉ bao gồm **một model duy nhất**.
 
-![Stacking: dự đoán của các base model được meta model kết hợp bằng các trọng số w](assets/image/30-stacking.png)
+![Stacking: dự đoán của các base model được meta model kết hợp bằng các trọng số w](assets/machine-learning/image/30-stacking.png)
 
 Cách các mô hình trong Stacking được huấn luyện như sau:
 
@@ -923,7 +923,7 @@ Cách các mô hình trong Stacking được huấn luyện như sau:
 3. Sau khi các base model được huấn luyện xong, đem chúng đi **dự đoán với bộ validation**.
 4. Các dự đoán của base model trên bộ validation được sử dụng làm **input để huấn luyện meta model**. Với input này, meta model sẽ học cách **kết hợp dự đoán của các base model** để đưa ra dự đoán cuối cùng.
 
-![Bốn bước huấn luyện Stacking](assets/image/31-stacking-training.png)
+![Bốn bước huấn luyện Stacking](assets/machine-learning/image/31-stacking-training.png)
 
 Meta model không nhất thiết phải là những mô hình rất phức tạp, nó có thể là những mô hình rất **đơn giản**. Ví dụ trong bài toán classification, meta model có thể là **Logistic Regression**. Như trong ví dụ có năm base model: mỗi base model đưa ra dự đoán riêng cho bộ validation, những dự đoán này được coi là input đầu vào của meta model, ví dụ $x_1, x_2, x_3, x_4, x_5$. Meta model sẽ tìm cách kết hợp các dự đoán này để đưa ra dự đoán cuối cùng. Nếu meta model là Logistic Regression thì nó kết hợp dưới dạng:
 
@@ -963,7 +963,7 @@ Tất cả các thuật toán ta tìm hiểu từ đầu bài đến giờ đề
 
 Đầu tiên là **K-means Clustering**, một thuật toán học không giám sát vô cùng phổ biến. Mục tiêu của K-means Clustering là phân các điểm dữ liệu thành **K cụm** khác nhau, sao cho các điểm dữ liệu trong **cùng một cụm** thì tương đồng với nhau, và các điểm dữ liệu trong cụm này thì **khác biệt nhiều** với các điểm dữ liệu trong cụm khác.
 
-![K-means với K = 3: ba cụm điểm dữ liệu](assets/chart/kmeans-3-clusters.png)
+![K-means với K = 3: ba cụm điểm dữ liệu](assets/machine-learning/chart/kmeans-3-clusters.png)
 
 Hãy minh họa thuật toán K-means với **K = 2**:
 
@@ -973,12 +973,12 @@ Hãy minh họa thuật toán K-means với **K = 2**:
 4. Lặp đi lặp lại **bước 2 và bước 3** cho đến khi các điểm trung tâm của các cụm **không còn thay đổi vị trí đáng kể nữa**, hoặc đến khi các điểm dữ liệu **không còn thay đổi cụm** nữa.
 
 <p align="center">
-  <img src="assets/gif/kmeans.gif" alt="K-means với K = 2: chọn tâm, gắn điểm vào cụm, tính lại tâm, lặp lại" width="680">
+  <img src="assets/machine-learning/gif/kmeans.gif" alt="K-means với K = 2: chọn tâm, gắn điểm vào cụm, tính lại tâm, lặp lại" width="680">
 </p>
 
 Chín bước đầu tiên, theo thứ tự từ trái sang phải, từ trên xuống dưới (điểm X vàng là tâm cụm; đường tím là ranh giới giữa hai cụm). Tâm cụm dịch chuyển dần rồi ổn định:
 
-![Các vòng lặp của K-means](assets/chart/kmeans-iterations.png)
+![Các vòng lặp của K-means](assets/machine-learning/chart/kmeans-iterations.png)
 
 K-means Clustering là một thuật toán **vô cùng cơ bản** trong học không giám sát. Nó có một vài **ưu điểm**: dễ hiểu, dễ sử dụng và dễ khái quát hóa. Tuy nhiên nó cũng có một vài **khó khăn**:
 
@@ -1005,12 +1005,12 @@ Hiểu một cách đơn giản, ý tưởng của PCA là:
 2. **Sắp xếp** các trục trong không gian mới theo thứ tự **giảm dần** của độ phân tán dữ liệu.
 3. Cuối cùng, **chọn và giữ lại $k$ trục** có độ phân tán dữ liệu lớn nhất.
 
-![PCA: từ dữ liệu 3 chiều giữ lại 2 trục có độ phân tán lớn nhất](assets/chart/pca-3d-to-2d.png)
+![PCA: từ dữ liệu 3 chiều giữ lại 2 trục có độ phân tán lớn nhất](assets/machine-learning/chart/pca-3d-to-2d.png)
 
 Để thấy "độ phân tán lớn nhất" nghĩa là gì, hãy nhìn hình động 2 chiều dưới đây: ta thử chiếu dữ liệu lên một trục đang xoay. Ở mỗi góc, độ phân tán của các điểm sau khi chiếu (đồ thị bên phải) khác nhau, và PCA chọn trục ứng với góc có độ phân tán **lớn nhất** làm trục thứ nhất (PC1).
 
 <p align="center">
-  <img src="assets/gif/pca-projection.gif" alt="PCA: xoay trục chiếu để tìm hướng có độ phân tán lớn nhất" width="760">
+  <img src="assets/machine-learning/gif/pca-projection.gif" alt="PCA: xoay trục chiếu để tìm hướng có độ phân tán lớn nhất" width="760">
 </p>
 
 PCA là một thuật toán khá phức tạp (phần toán phía sau cần một bài riêng để giảng cặn kẽ), ở đây ta chỉ nắm ý tưởng chính.
@@ -1102,4 +1102,4 @@ Mạch chính cần nhớ:
 
 ---
 
-<sub>Các hình trong thư mục `assets/` đều do mình vẽ. Số liệu trong hình là số liệu giả lập, trừ các ví dụ minh họa trong bài: y = 2x + 8 cho 2 năm kinh nghiệm ra 12 triệu; sigmoid cho 0.85 so với ngưỡng 0.5; vector softmax 1.3 / 5.1 / 2.2 / 0.7 / 1.1 ra 0.02 / 0.90 / 0.05 / 0.01 / 0.02; cây quyết định chọn ứng viên (600/400, 100/500, 200/300…); bảng Gini của 14 người vay ngân hàng (0.343 / 0.440 / 0.367 / 0.429); xác suất soft voting 60/40, 55/45, 10/90, 65/35, 15/85.</sub>
+<sub>Các hình trong thư mục `assets/machine-learning/` đều do mình vẽ. Số liệu trong hình là số liệu giả lập, trừ các ví dụ minh họa trong bài: y = 2x + 8 cho 2 năm kinh nghiệm ra 12 triệu; sigmoid cho 0.85 so với ngưỡng 0.5; vector softmax 1.3 / 5.1 / 2.2 / 0.7 / 1.1 ra 0.02 / 0.90 / 0.05 / 0.01 / 0.02; cây quyết định chọn ứng viên (600/400, 100/500, 200/300…); bảng Gini của 14 người vay ngân hàng (0.343 / 0.440 / 0.367 / 0.429); xác suất soft voting 60/40, 55/45, 10/90, 65/35, 15/85.</sub>
